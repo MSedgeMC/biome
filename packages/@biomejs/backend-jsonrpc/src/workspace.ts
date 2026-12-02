@@ -4526,6 +4526,11 @@ export interface Nursery {
 	 */
 	useReactNativeValidPlatformColors?: UseReactNativeValidPlatformColorsConfiguration;
 	/**
+	 * Require the i flag when it makes a regular expression simpler.
+	 * See https://biomejs.dev/linter/rules/use-regex-ignore-case
+	 */
+	useRegexIgnoreCase?: UseRegexIgnoreCaseConfiguration;
+	/**
 	 * Enforce RegExp#exec over String#match if no global flag is provided.
 	 * See https://biomejs.dev/linter/rules/use-regexp-exec
 	 */
@@ -7496,6 +7501,8 @@ export type UseReactNamingConventionConfiguration =
 	RulePlainConfiguration | RuleWithUseReactNamingConventionOptions;
 export type UseReactNativeValidPlatformColorsConfiguration =
 	RulePlainConfiguration | RuleWithUseReactNativeValidPlatformColorsOptions;
+export type UseRegexIgnoreCaseConfiguration =
+	RulePlainConfiguration | RuleWithUseRegexIgnoreCaseOptions;
 export type UseRegexpExecConfiguration =
 	RulePlainConfiguration | RuleWithUseRegexpExecOptions;
 export type UseSetHasConfiguration =
@@ -11152,6 +11159,14 @@ export interface RuleWithUseReactNativeValidPlatformColorsOptions {
 	level: RulePlainConfiguration;
 	options?: UseReactNativeValidPlatformColorsOptions;
 }
+export interface RuleWithUseRegexIgnoreCaseOptions {
+	/**
+	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
+	 */
+	fix?: FixKind;
+	level: RulePlainConfiguration;
+	options?: UseRegexIgnoreCaseOptions;
+}
 export interface RuleWithUseRegexpExecOptions {
 	level: RulePlainConfiguration;
 	options?: UseRegexpExecOptions;
@@ -14462,6 +14477,7 @@ export interface UseReactFunctionComponentDefinitionOptions {
 }
 export type UseReactNamingConventionOptions = {};
 export type UseReactNativeValidPlatformColorsOptions = {};
+export type UseRegexIgnoreCaseOptions = {};
 export type UseRegexpExecOptions = {};
 export interface UseSetHasOptions {
 	/**
@@ -16574,6 +16590,7 @@ export type Category =
 	| "lint/nursery/useReactFunctionComponentDefinition"
 	| "lint/nursery/useReactNamingConvention"
 	| "lint/nursery/useReactNativeValidPlatformColors"
+	| "lint/nursery/useRegexIgnoreCase"
 	| "lint/nursery/useRegexpExec"
 	| "lint/nursery/useRegexpTest"
 	| "lint/nursery/useScopedStyles"
